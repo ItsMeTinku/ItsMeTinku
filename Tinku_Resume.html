@@ -208,34 +208,44 @@
       color: var(--accent-mid);
     }
 
-    /* ─── EDUCATION ─── */
-    .edu-item {
-      margin-bottom: 8px;
-    }
+/* ─── EDUCATION TABLE ─── */
+.education-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--ink);
+}
 
-    .edu-item:last-child {
-      margin-bottom: 0;
-    }
+.education-table th {
+    text-align: left;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--green);
+    background: #f1f5f2;
+    padding: 8px 7px;
+    border: 1px solid #d9e0da;
+}
 
-    .edu-degree {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink);
-    }
+.education-table td {
+    padding: 8px 7px;
+    border: 1px solid #dedede;
+    vertical-align: middle;
+    line-height: 1.4;
+}
 
-    .edu-school {
-      font-size: 11px;
-      color: var(--ink-muted);
-      margin-top: 1px;
-    }
+.education-table tbody tr:nth-child(even) {
+    background: #fafafa;
+}
 
-    .edu-meta {
-      font-size: 10px;
-      color: var(--ink-faint);
-      font-family: 'DM Mono', monospace;
-      margin-top: 1px;
-      line-height: 1.4;
-    }
+.education-table td:first-child {
+    font-weight: 600;
+}
+
+.education-table td:last-child {
+    font-family: 'DM Mono', monospace;
+    white-space: nowrap;
+}
 
     /* ─── SIDEBAR SKILLS ─── */
     .skill-group {
@@ -387,8 +397,7 @@
         <a class="contact-item" data-icon="📍" href="#">Punjab India</a>
         <a class="contact-item" data-icon="📞" href="tel:+917719665901">+91 77196 65901</a>
         <a class="contact-item" data-icon="✉" href="mailto:tk1398900@gmail.com">tk1398900@gmail.com</a>
-        <a class="contact-item" data-icon="⌂" href="https://github.com/ItsMeTinku"
-          target="_blank">github.com/ItsMeTinku</a>
+        <a class="contact-item" data-icon="⌂" href="https://github.com/ItsMeTinku" target="_blank">github.com/ItsMeTinku</a>
       </div>
     </header>
 
@@ -397,6 +406,45 @@
 
       <!-- MAIN COLUMN -->
       <main class="main">
+
+<!-- EDUCATION -->
+<section class="section">
+    <div class="section-label">Education</div>
+
+    <table class="education-table">
+        <thead>
+            <tr>
+                <th>Qualification</th>
+                <th>Institution</th>
+                <th>Year</th>
+                <th>Percentage</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td><strong>Bachelor of Computer Application</strong></td>
+                <td>Sri Guru Granth Sahib World University</td>
+                <td>2023 – 2026</td>
+                <td>68.6%</td>
+            </tr>
+
+            <tr>
+                <td><strong>Senior Secondary — 12th (Non-Medical)</strong></td>
+                <td>Govt. Senior Secondary School, Bassi Pathana</td>
+                <td>2023</td>
+                <td>75%</td>
+            </tr>
+
+            <tr>
+                <td><strong>Secondary — 10th</strong></td>
+                <td>Govt. Senior Secondary School, Bassi Pathana</td>
+                <td>2021</td>
+                <td>100%</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
 
         <!-- SUMMARY -->
         <section class="section">
@@ -468,31 +516,6 @@
             <p class="project-desc">web application for the mobile shops · (github.com/ItsMeTinku/smart-hub)<br>
               web application for the Agriculture · (github.com/ItsMeTinku/smart-market-price-analyzer)<br>
               web application for the Salon · (github.com/ItsMeTinku/Salon-Management-System)</p>
-          </div>
-        </section>
-
-        <!-- EDUCATION -->
-        <section class="section">
-          <div class="section-label">Education</div>
-
-          <div class="edu-item">
-            <div class="edu-degree">Bachelor of Computer Application <span
-                style="font-weight:400;font-size:11px;color:#2d6147;">— Final Year</span></div>
-            <div class="edu-school">Sri Guru Granth Sahib World University</div>
-            <div class="edu-meta">2023 – 2026 &nbsp;·&nbsp; Expected Graduation: June 2026 &nbsp;·&nbsp; Available
-              full-time from July 2026</div>
-          </div>
-
-          <div class="edu-item">
-            <div class="edu-degree">Senior Secondary — 12th (Non-Medical)</div>
-            <div class="edu-school">Govt. Senior Secondary School, Bassi Pathana</div>
-            <div class="edu-meta">75%</div>
-          </div>
-
-          <div class="edu-item">
-            <div class="edu-degree">Secondary — 10th</div>
-            <div class="edu-school">Govt. Senior Secondary School, Bassi Pathana</div>
-            <div class="edu-meta">100%</div>
           </div>
         </section>
 
@@ -607,7 +630,6 @@
             <span class="pill">Cloud Computing</span>
             <span class="pill">Open Source</span>
           </div>
-          <a class="github-link" href="https://github.com/ItsMeTinku" target="_blank">github.com/ItsMeTinku</a>
         </section>
 
       </aside>
