@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tinku — Resume</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --ink: #0f0f0e;
+      --ink-muted: #4a4845;
+      --ink-faint: #888580;
+      --surface: #f8f5f0;
+      --card: #ffffff;
+      --accent: #1a3a2a;
+      --accent-mid: #2d6147;
+      --rule: #d6d0c8;
+      --tag-bg: #eef7f1;
+      --tag-text: #1a4030;
+    }
+
+    /* ── SCREEN: centred preview ── */
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--surface);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      padding: 32px 16px;
+    }
+
+    /* ── A4 page shell ── */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: var(--accent);
+      padding: 20px 36px 18px;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 34px;
+      color: #fff;
+      letter-spacing: -0.5px;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .title-tag {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 11px;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+    }
+
+    .contact-item {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      font-family: 'DM Mono', monospace;
+    }
+
+    .contact-item::before {
+      content: attr(data-icon);
+      margin-right: 4px;
+      opacity: 0.6;
+    }
+
+    /* ─── BODY LAYOUT ─── */
+    .body {
+      display: grid;
+      grid-template-columns: 1fr 218px;
+      flex: 1;
+    }
+
+    .main {
+      padding: 18px 28px 24px;
+      border-right: 1px solid var(--rule);
+    }
+
+    .sidebar {
+      padding: 18px 20px 24px;
+      background: #faf9f7;
+    }
+
+    /* ─── SECTIONS ─── */
+    .section {
+      margin-bottom: 14px;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-label {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent-mid);
+      margin-bottom: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* ─── SUMMARY ─── */
+    .summary {
+      font-size: 11.5px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    /* ─── PROJECTS ─── */
+    .project {
+      margin-bottom: 10px;
+    }
+
+    .project:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-header {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+
+    .project-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .project-stack {
+      font-family: 'DM Mono', monospace;
+      font-size: 9.5px;
+      color: var(--ink-faint);
+      line-height: 1.4;
+    }
+
+    .project-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .project-bullets {
+      list-style: none;
+      margin-top: 2px;
+    }
+
+    .project-bullets li {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+      padding-left: 12px;
+      position: relative;
+      margin-bottom: 1.5px;
+    }
+
+    .project-bullets li::before {
+      content: '–';
+      position: absolute;
+      left: 0;
+      color: var(--accent-mid);
+    }
+
+    /* ─── EDUCATION ─── */
+    .edu-item {
+      margin-bottom: 8px;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .edu-degree {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .edu-school {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .edu-meta {
+      font-size: 10px;
+      color: var(--ink-faint);
+      font-family: 'DM Mono', monospace;
+      margin-top: 1px;
+      line-height: 1.4;
+    }
+
+    /* ─── SIDEBAR SKILLS ─── */
+    .skill-group {
+      margin-bottom: 10px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group-title {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: 5px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .tag {
+      font-size: 10px;
+      font-weight: 500;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      padding: 2px 7px;
+      border-radius: 2px;
+      border: 1px solid #c8e6d4;
+      line-height: 1.5;
+    }
+
+    /* ─── CERTS ─── */
+    .cert-item {
+      margin-bottom: 6px;
+    }
+
+    .cert-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .cert-name {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .cert-org {
+      font-size: 10px;
+      color: var(--ink-faint);
+      margin-top: 1px;
+    }
+
+    /* ─── PILLS ─── */
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .pill {
+      font-size: 10px;
+      background: #f0ede8;
+      color: var(--ink-muted);
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--rule);
+      margin: 10px 0;
+    }
+
+    .github-link {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 10px;
+      font-family: 'DM Mono', monospace;
+      color: var(--accent-mid);
+      text-decoration: none;
+      border-bottom: 1px solid var(--accent-mid);
+    }
+
+    code.inline {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      background: #eef7f1;
+      padding: 1px 3px;
+      border-radius: 2px;
+    }
+
+    /* ── PRINT: exact A4 ── */
+    @media print {
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      html,
+      body {
+        width: 210mm;
+        height: 297mm;
+        padding: 0;
+        margin: 0;
+        background: white;
+      }
+
+      body {
+        padding: 0;
+        background: white;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        min-height: unset;
+        border: none;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      .body {
+        height: calc(297mm - 88px);
+      }
+
+      .main,
+      .sidebar {
+        overflow: hidden;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="name">Tinku</div>
+      <div class="title-tag">Python Developer &nbsp;·&nbsp; Cybersecurity Enthusiast &nbsp;·&nbsp; Computer Science
+        Undergraduate</div>
+      <div class="contact-row">
+        <a class="contact-item" data-icon="📍" href="#">Punjab India</a>
+        <a class="contact-item" data-icon="📞" href="tel:+917719665901">+91 77196 65901</a>
+        <a class="contact-item" data-icon="✉" href="mailto:tk1398900@gmail.com">tk1398900@gmail.com</a>
+        <a class="contact-item" data-icon="⌂" href="https://github.com/ItsMeTinku"
+          target="_blank">github.com/ItsMeTinku</a>
+      </div>
+    </header>
+
+    <!-- BODY -->
+    <div class="body">
+
+      <!-- MAIN COLUMN -->
+      <main class="main">
+
+        <!-- SUMMARY -->
+        <section class="section">
+          <div class="section-label">Profile</div>
+          <p class="summary">Motivated Computer Science undergraduate with hands-on experience in Python development,
+            cybersecurity, database systems, and full-stack application development. Built real-world projects involving
+            network traffic analysis, secure authentication, semantic job matching, and data-driven applications.
+            Skilled in Python, SQL, Streamlit, Git, PostgreSQL, and cybersecurity fundamentals.</p>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="section">
+          <div class="section-label">Projects</div>
+
+          <div class="project">
+            <div class="project-header">
+              <span class="project-name">Cyber Attack Detection System</span>
+              <span class="project-stack">Python · PyShark · Streamlit · SQLite · Pandas · NumPy · Threading ·
+                Wireshark/TShark</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Built a real-time network packet capture system using PyShark and Wireshark/TShark to monitor live
+                Wi-Fi traffic, extracting features: src/dst ports, protocol, packet size, and TCP flags.</li>
+              <li>Implemented multi-threaded architecture using <code class="inline">threading</code> + <code
+                  class="inline">queue</code> to run background capture workers without blocking the Streamlit dashboard
+                UI.</li>
+              <li>Applied rule-based threat classification to detect five attack types — DoS, Port Scan, SQL Injection,
+                XSS, Malware — assigning a risk score (0.0–1.0) per packet.</li>
+              <li>Built persistent event logging via SQLite and background JSONL file; stored packets with risk scores
+                and classifications across sessions.</li>
+              <li>Explored a labelled network traffic dataset and trained a scikit-learn classification model for
+                potential future integration into the live detection pipeline.</li>
+              <li><strong>GitHub:</strong> github.com/ItsMeTinku/Cyber-Attack-Detection</li>
+            </ul>
+          </div>
+
+          <div class="project">
+            <div class="project-header">
+              <span class="project-name">Secure Contract Book</span>
+              <span class="project-stack">Python · SQLite · GitHub</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Built a secure legal-tech platform for digital contract verification and tamper-resistant document
+                storage.</li>
+              <li>Designed a clean interface for organised contract tracking and efficient workflow
+                management.</li>
+              <li><strong>GitHub:</strong> github.com/ItsMeTinku/secure-contract-book</li>
+            </ul>
+          </div>
+
+          <div class="project">
+            <div class="project-header">
+              <span class="project-name">Skill–Job Matching System</span>
+              <span class="project-stack">Python · Data Processing · Streamlit</span>
+            </div>
+            <ul class="project-bullets">
+              <li>Developed a matching platform that aligns candidate profiles with job requirements for faster hiring
+                decisions.</li>
+              <li>Delivered a user-friendly Streamlit interface that simplifies candidate evaluation and reduces manual
+                effort.</li>
+              <li><strong>GitHub:</strong> github.com/ItsMeTinku/skill-job-matcher</li>
+            </ul>
+          </div>
+
+          <div class="project">
+            <div class="project-header">
+              <span class="project-name">Additional Projects</span>
+            </div>
+            <p class="project-desc">web application for the mobile shops · (github.com/ItsMeTinku/smart-hub)<br>
+              web application for the Agriculture · (github.com/ItsMeTinku/smart-market-price-analyzer)<br>
+              web application for the Salon · (github.com/ItsMeTinku/Salon-Management-System)</p>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="section">
+          <div class="section-label">Education</div>
+
+          <div class="edu-item">
+            <div class="edu-degree">Bachelor of Computer Application <span
+                style="font-weight:400;font-size:11px;color:#2d6147;">— Final Year</span></div>
+            <div class="edu-school">Sri Guru Granth Sahib World University</div>
+            <div class="edu-meta">2023 – 2026 &nbsp;·&nbsp; Expected Graduation: June 2026 &nbsp;·&nbsp; Available
+              full-time from July 2026</div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-degree">Senior Secondary — 12th (Non-Medical)</div>
+            <div class="edu-school">Govt. Senior Secondary School, Bassi Pathana</div>
+            <div class="edu-meta">75%</div>
+          </div>
+
+          <div class="edu-item">
+            <div class="edu-degree">Secondary — 10th</div>
+            <div class="edu-school">Govt. Senior Secondary School, Bassi Pathana</div>
+            <div class="edu-meta">100%</div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+
+        <!-- SKILLS -->
+        <section class="section">
+          <div class="section-label">Skills</div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Languages</div>
+            <div class="tags">
+              <span class="tag">Python</span>
+              <span class="tag">C</span>
+              <span class="tag">C++</span>
+              <span class="tag">HTML</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Frameworks & Tools</div>
+            <div class="tags">
+              <span class="tag">Streamlit</span>
+              <span class="tag">Git & GitHub</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Supabase</span>
+              <span class="tag">VS Code</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <div class="skill-group-title">Network & Security</div>
+            <div class="tags">
+              <span class="tag">Linux CLI</span>
+              <span class="tag">Wireshark</span>
+              <span class="tag">PyShark</span>
+              <span class="tag">Packet Analysis</span>
+              <span class="tag">Npcap/TShark</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span
+                class="tag">Scikit-Learn</span><span class="tag">OOP</span><span class="tag">DSA</span><span
+                class="tag">Kali Linux</span><span class="tag">Threat Detection</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- CERTIFICATIONS -->
+        <section class="section">
+          <div class="section-label">Certifications</div>
+          <div class="cert-item">
+            <div class="cert-name">Cybersecurity Training</div>
+            <div class="cert-org">Techlive Solutions</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-name">HTML Training</div>
+            <div class="cert-org">Spoken Tutorial, IIT Bombay</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-name">Linux Training</div>
+            <div class="cert-org">Spoken Tutorial, IIT Bombay</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-name">Python Programming</div>
+            <div class="cert-org">Additional Coursework</div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-name">Data Science Fundamentals</div>
+            <div class="cert-org">Additional Coursework</div>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- SOFT SKILLS -->
+        <section class="section">
+          <div class="section-label">Soft Skills</div>
+          <div class="pill-list">
+            <span class="pill">Problem Solving</span>
+            <span class="pill">Critical Thinking</span>
+            <span class="pill">Teamwork</span>
+            <span class="pill">Adaptability</span>
+            <span class="pill">Time Management</span>
+            <span class="pill">Self-Motivation</span>
+          </div>
+        </section>
+
+        <div class="divider"></div>
+
+
+        <div class="divider"></div>
+        <section class="section">
+          <div class="section-label">Languages</div>
+          <div class="pill-list">
+            <span class="pill">English</span>
+            <span class="pill">Hindi</span>
+            <span class="pill">Punjabi</span>
+          </div>
+        </section>
+
+        <!-- INTERESTS -->
+        <section class="section">
+          <div class="section-label">Interests</div>
+          <div class="pill-list">
+            <span class="pill">Cybersecurity</span>
+            <span class="pill">Network Security</span>
+            <span class="pill">Data Analysis</span>
+            <span class="pill">Cloud Computing</span>
+            <span class="pill">Open Source</span>
+          </div>
+          <a class="github-link" href="https://github.com/ItsMeTinku" target="_blank">github.com/ItsMeTinku</a>
+        </section>
+
+      </aside>
+    </div>
+
+  </div>
+</body>
+
+</html>
